@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super admin | Campora</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/theme.js" defer></script>
+</head>
+<body>
+  <div class="app-body-placeholder">
+    <main class="app-main" id="main">
+      <div id="breadcrumbs"></div>
+      <div class="page-head">
+        <div>
+          <h1>Super admin panel</h1>
+          <p>Platform-wide view across all tenant schools (demo data).</p>
+        </div>
+      </div>
+
+      <section class="stats" aria-label="Platform figures">
+        <article class="card stat"><div class="label">Tenants</div><div class="value" id="sa-tenants">—</div></article>
+        <article class="card stat"><div class="label">Active subscriptions</div><div class="value" id="sa-subs">—</div></article>
+        <article class="card stat"><div class="label">Monthly revenue</div><div class="value" id="sa-revenue">—</div></article>
+        <article class="card stat"><div class="label">Open messages</div><div class="value" id="sa-messages">—</div></article>
+      </section>
+
+      <section class="card" style="margin-bottom:var(--space-4)">
+        <h2 style="font-size:var(--fs-lg)">Manage the SaaS modules</h2>
+        <div class="quick-actions">
+          <a class="btn btn-outline" href="module.html?m=tenants">Tenants</a>
+          <a class="btn btn-outline" href="module.html?m=plans">Plans</a>
+          <a class="btn btn-outline" href="module.html?m=subscriptions">Subscriptions</a>
+          <a class="btn btn-outline" href="module.html?m=subPayments">Subscription payments</a>
+          <a class="btn btn-outline" href="module.html?m=messages">Contact messages</a>
+          <a class="btn btn-outline" href="module.html?m=audit">Audit log</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 style="font-size:var(--fs-lg)">Tenants overview</h2>
+        <div class="table-wrap"><table class="table" id="sa-table"><thead></thead><tbody></tbody></table></div>
+      </section>
+    </main>
+  </div>
+  <script src="js/data.js"></script>
+  <script src="js/module-registry.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+  (function () {
+    var D = window.CamporaData, U = window.CamporaUI;
+    document.getElementById('sa-tenants').textContent = D.list('tenants').length;
+    document.getElementById('sa-subs').textContent = D.list('subscriptions').filter(function (s) { return s.status === 'Active'; }).length;
+    document.getElementById('sa-revenue').textContent = D.pkr(D.list('subPayments').filter(function (p) { return p.status === 'Active'; }).reduce(function (s, p) { return s + p.amount; }, 0));
+    document.getElementById('sa-messages').textContent = D.list('messages').filter(function (m) { return m.status === 'New'; }).length;
+    var rows = D.list('tenants').map(function (t) {
+      var sub = D.list('subscriptions').find(function (s) { return s.tenantId === t.id && s.status === 'Active'; });
+      return '<tr><td>' + U.esc(t.name) + '</td><td>' + U.esc(t.plan) + '</td><td>' + U.esc(t.domain) + '</td><td>' +
+        (sub ? U.esc(D.planName(sub.planId)) : '—') + '</td><td><span class="badge ' + (t.status === 'Active' ? 'badge-success' : 'badge-warning') + '">' + U.esc(t.status) + '</span></td></tr>';
+    }).join('');
+    document.querySelector('#sa-table thead').innerHTML = '<tr><th>School</th><th>Plan</th><th>Domain</th><th>Subscribed plan</th><th>Status</th></tr>';
+    document.querySelector('#sa-table tbody').innerHTML = rows || '<tr><td class="table-empty" colspan="5">No tenants yet.</td></tr>';
+  })();
+  </script>
+</body>
+</html>

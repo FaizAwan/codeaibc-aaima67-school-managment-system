@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Make Campora DYNAMIC | Campora</title>
+  <meta name="description" content="The demo stores data only in your browser. Here is the step-by-step upgrade to Python, PostgreSQL, real logins and a live server.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/theme.js" defer></script>
+</head>
+<body>
+  <div class="app-body-placeholder">
+    <main class="app-main" id="main">
+      <div class="page-head">
+        <div>
+          <h1>Do you want to make this DYNAMIC?</h1>
+          <p>Here is the honest answer about where your data lives today, and the exact path to a real, live system.</p>
+        </div>
+        <a class="btn btn-outline" href="dashboard.html">Back to dashboard</a>
+      </div>
+
+      <section class="card" style="margin-bottom:var(--space-4)">
+        <h2>Where your data lives right now</h2>
+        <p>Every student, fee challan and exam mark you enter is saved in <strong>this browser's localStorage</strong> through the single data file <code>js/data.js</code>. Nothing is sent to a server. If you clear your browser data, or open the site on another computer, the records will not follow you. Only one person can use this copy at a time.</p>
+        <p>The good news: every screen talks to the data layer through five functions only - <code>list</code>, <code>get</code>, <code>create</code>, <code>update</code> and <code>remove</code>. That was done on purpose, so the storage can be replaced without touching a single screen.</p>
+      </section>
+
+      <section class="card" style="margin-bottom:var(--space-4)">
+        <h2>The upgrade: Python + PostgreSQL</h2>
+        <p>The next step is a real backend where many users log in at the same time and share one database:</p>
+        <ol class="steps" style="margin-top:var(--space-4)">
+          <li class="card card-flat"><span class="step-num" aria-hidden="true">1</span>
+            <h3>Design the database</h3>
+            <p>Create PostgreSQL tables for students, parents, classes, fees, exams and so on, with primary keys, foreign keys and indexes - one table per module, plus a users table.</p></li>
+          <li class="card card-flat"><span class="step-num" aria-hidden="true">2</span>
+            <h3>Build the API</h3>
+            <p>Write a Python server (Flask or FastAPI) with REST endpoints: <code>GET /students</code>, <code>POST /students</code>, <code>PUT /students/123</code>, <code>DELETE /students/123</code> - always with parameterised queries.</p></li>
+          <li class="card card-flat"><span class="step-num" aria-hidden="true">3</span>
+            <h3>Real logins and roles</h3>
+            <p>Store password hashes (never plain text) and give admin, teacher, student and parent each their own permitted screens, checked on the server for every request.</p></li>
+          <li class="card card-flat"><span class="step-num" aria-hidden="true">4</span>
+            <h3>Swap the data layer</h3>
+            <p>Change the five functions in <code>data.js</code> to call the API with <code>fetch</code>. The screens keep working exactly as they are.</p></li>
+          <li class="card card-flat"><span class="step-num" aria-hidden="true">5</span>
+            <h3>Go live</h3>
+            <p>Run the server on a host with HTTPS, back up the database daily, and every user's changes appear for everyone instantly.</p></li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <h2>What stays the same</h2>
+        <p>The screens, the fee totals, the attendance percentages and the exam marks are already computed correctly from the data, so after the swap the numbers simply become shared and permanent.</p>
+        <p><a class="btn btn-primary" href="dashboard.html">Back to dashboard</a></p>
+      </section>
+    </main>
+  </div>
+  <script src="js/data.js"></script>
+  <script src="js/module-registry.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/layout.js"></script>
+</body>
+</html>

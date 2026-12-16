@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Campora</title>
+  <meta name="description" content="Campora dashboard: students, attendance, fees outstanding and upcoming exams at a glance.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/theme.js" defer></script>
+</head>
+<body>
+  <div class="app-body-placeholder">
+    <main class="app-main" id="main">
+      <div id="breadcrumbs"></div>
+      <div class="page-head">
+        <div>
+          <h1>Dashboard</h1>
+          <p id="welcome">Welcome back.</p>
+        </div>
+        <a class="btn btn-primary" href="module.html?m=students">Add student</a>
+      </div>
+
+      <a class="card notice pinned dynamic-banner" href="dynamic.html" style="margin-bottom:var(--space-5)">
+        <div>
+          <h2 style="margin:0 0 var(--space-1);font-size:var(--fs-lg)">Do you want to make this DYNAMIC?</h2>
+          <p style="margin:0">Right now every record lives only in this browser. See how to upgrade to Python and PostgreSQL with real logins and a live server.</p>
+        </div>
+        <span class="btn btn-primary">Learn how</span>
+      </a>
+
+      <section class="stats" aria-label="Key figures">
+        <article class="card stat"><div class="label">Active students</div><div class="value" id="stat-students">—</div></article>
+        <article class="card stat"><div class="label">Attendance today</div><div class="value" id="stat-attendance">—</div></article>
+        <article class="card stat"><div class="label">Fees outstanding</div><div class="value" id="stat-fees">—</div></article>
+        <article class="card stat"><div class="label">Upcoming exams</div><div class="value" id="stat-exams">—</div></article>
+      </section>
+
+      <div class="two-col">
+        <section class="card chart-wrap" aria-labelledby="chart-title">
+          <h2 id="chart-title" style="font-size:var(--fs-lg)">Attendance, last 7 school days</h2>
+          <div class="bar-chart" id="attendance-chart" role="img" aria-label="Bar chart of daily attendance percentage"></div>
+        </section>
+        <section class="card" aria-labelledby="actions-title">
+          <h2 id="actions-title" style="font-size:var(--fs-lg)">Quick actions</h2>
+          <div class="quick-actions">
+            <a class="btn btn-outline" href="module.html?m=studentAttendance">Mark attendance</a>
+            <a class="btn btn-outline" href="module.html?m=marks">Enter marks</a>
+            <a class="btn btn-outline" href="module.html?m=feePayments">Record a payment</a>
+            <a class="btn btn-outline" href="module.html?m=events">Post an event or notice</a>
+          </div>
+        </section>
+      </div>
+
+      <section class="card" aria-labelledby="activity-title">
+        <h2 id="activity-title" style="font-size:var(--fs-lg)">Recent activity (audit log)</h2>
+        <ul class="list" id="activity-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/module-registry.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
