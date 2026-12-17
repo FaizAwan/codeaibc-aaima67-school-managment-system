@@ -1,8 +1,8 @@
-// Login page: demo auth with role switcher (admin, teacher, student, parent).
+// Login page: demo auth with role switcher (manager, waiter, kitchen, cashier).
 // Demo only: sample accounts, no real passwords are collected.
 (function () {
   'use strict';
-  var D = window.CamporaData, U = window.CamporaUI;
+  var D = window.SavoraData, U = window.CamporaUI;
   var form = document.getElementById('login-form');
   var email = document.getElementById('email');
   var password = document.getElementById('password');
@@ -13,8 +13,8 @@
   if (D.getSession()) { window.location.replace('dashboard.html'); return; }
 
   if (params.get('demo') === '1') {
-    email.value = 'admin@campora.demo';
-    password.value = 'admin123';
+    email.value = 'manager@savora.demo';
+    password.value = 'manager123';
   }
 
   function validateEmail() {
@@ -67,14 +67,14 @@
   });
 
   var demoAccounts = {
-    Administrator: ['admin@campora.demo', 'admin123'],
-    Teacher: ['teacher@campora.demo', 'teacher123'],
-    Student: ['student@campora.demo', 'student123'],
-    Parent: ['parent@campora.demo', 'parent123']
+    Manager: ['manager@savora.demo', 'manager123'],
+    Waiter: ['waiter@savora.demo', 'waiter123'],
+    Kitchen: ['kitchen@savora.demo', 'kitchen123'],
+    Cashier: ['cashier@savora.demo', 'cashier123']
   };
   document.getElementById('demo-btn').addEventListener('click', function () {
     var role = form.querySelector('input[name="role"]:checked').value;
-    var acc = demoAccounts[role] || demoAccounts.Administrator;
+    var acc = demoAccounts[role] || demoAccounts.Manager;
     email.value = acc[0];
     password.value = acc[1];
     U.setFieldError(email, '');

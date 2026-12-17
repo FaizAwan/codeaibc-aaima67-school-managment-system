@@ -3,7 +3,7 @@
 // delete confirmation, and cancel/reverse for protected money records.
 (function () {
   'use strict';
-  var D = window.CamporaData, R = window.CamporaRegistry, U = window.CamporaUI;
+  var D = window.SavoraData, R = window.CamporaRegistry, U = window.CamporaUI;
   var params = new URLSearchParams(location.search);
   var key = params.get('m');
   var def = R.get(key);
@@ -31,9 +31,9 @@
     '<div class="table-wrap"><table class="table" id="mod-table"><thead></thead><tbody></tbody></table>' +
       '<div class="pagination"><span data-page-info></span><span class="pages" data-pages></span></div></div>';
 
-  document.title = def.name + ' | Campora';
+  document.title = def.name + ' | Savora';
   if (def.note) document.getElementById('module-note').textContent = def.note;
-  if (window.CamporaLayout) CamporaLayout.breadcrumb([{ label: 'Dashboard', href: 'dashboard.html' }, { label: def.name }]);
+  if (window.SavoraLayout) SavoraLayout.breadcrumb([{ label: 'Dashboard', href: 'dashboard.html' }, { label: def.name }]);
 
   // ---- Head actions ----
   var head = document.getElementById('head-actions');
@@ -49,7 +49,7 @@
     var ex = document.createElement('button'); ex.className = 'btn btn-outline'; ex.type = 'button'; ex.textContent = 'Export JSON';
     ex.addEventListener('click', function () {
       var blob = new Blob([D.exportJSON()], { type: 'application/json' });
-      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'campora-backup.json'; a.click();
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'savora-backup.json'; a.click();
       U.toast('Backup file downloaded.', 'success');
     });
     var im = document.createElement('button'); im.className = 'btn btn-outline'; im.type = 'button'; im.textContent = 'Import JSON';
@@ -78,7 +78,6 @@
   document.getElementById('btn-print').addEventListener('click', function () { window.print(); });
 
   // ---- Filters ----
-  var filterEls = [];
   (def.filters || []).forEach(function (f) {
     var opts = typeof f.options === 'function' ? f.options() : f.options;
     var wrap = document.createElement('label');
@@ -91,7 +90,6 @@
     sel.addEventListener('change', function () { state.filters[f.key] = sel.value; state.page = 1; render(); });
     wrap.appendChild(sel);
     document.getElementById('mod-filters').appendChild(wrap);
-    filterEls.push({ key: f.key, el: sel });
   });
 
   document.getElementById('mod-search').addEventListener('input', function (e) {
@@ -224,9 +222,11 @@
       '</dl>';
     var wrap = document.createElement('div');
     wrap.innerHTML = body + '<div class="modal-foot">' +
+      '<button type="button" class="btn btn-outline" data-print>Print</button>' +
       (canWrite ? '<button type="button" class="btn btn-outline" data-edit2>Edit</button>' : '') +
       '<button type="button" class="btn btn-primary" data-close>Close</button></div>';
     var m = U.openModal({ title: def.name + ' details', content: wrap });
+    wrap.querySelector('[data-print]').addEventListener('click', function () { window.print(); });
     var ed = wrap.querySelector('[data-edit2]');
     if (ed) ed.addEventListener('click', function () { m.close(); openForm(r); });
   }
@@ -249,7 +249,7 @@
         control = '<textarea class="textarea" name="' + U.esc(f.key) + '" id="f-' + U.esc(f.key) + '">' + U.esc(v) + '</textarea>';
       } else {
         control = '<input class="input" type="' + U.esc(f.type || 'text') + '" name="' + U.esc(f.key) + '" id="f-' + U.esc(f.key) + '" value="' + U.esc(v) + '"' +
-          (f.min != null ? ' min="' + f.min + '"' : '') + '>';
+          (f.min != null ? ' min="' + f.min + '"' : '') + (f.step ? ' step="' + f.step + '"' : '') + '>';
       }
       return '<div class="field"><label for="f-' + U.esc(f.key) + '">' + U.esc(f.label) + (f.required ? ' *' : '') + '</label>' + control +
         '<div class="error-text" id="f-' + U.esc(f.key) + '-error" aria-live="polite"></div></div>';

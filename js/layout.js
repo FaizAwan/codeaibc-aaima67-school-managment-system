@@ -2,7 +2,7 @@
 // Requires data.js, module-registry.js and ui.js to load first.
 (function () {
   'use strict';
-  var U = window.CamporaUI, D = window.CamporaData, R = window.CamporaRegistry;
+  var U = window.CamporaUI, D = window.SavoraData, R = window.CamporaRegistry;
 
   var session = D.getSession();
   if (!session) { window.location.replace('login.html'); return; }
@@ -12,10 +12,10 @@
 
   // Which modules each role may see.
   var roleModules = {
-    Administrator: null, // all
-    Teacher: ['students', 'classes', 'subjects', 'timetable', 'studentAttendance', 'staffAttendance', 'homework', 'exams', 'marks', 'library', 'events', 'notifications'],
-    Student: ['exams', 'marks', 'homework', 'timetable', 'events', 'notifications'],
-    Parent: ['students', 'exams', 'marks', 'feeChallans', 'feePayments', 'events', 'notifications']
+    Manager: null, // all
+    Waiter: ['tables', 'reservations', 'orders', 'orderItems', 'menuItems', 'feedback', 'notifications'],
+    Kitchen: ['orders', 'orderItems', 'menuItems', 'recipes', 'inventory', 'notifications'],
+    Cashier: ['orders', 'bills', 'payments', 'discounts', 'reservations', 'notifications']
   };
 
   function svg(paths) {
@@ -51,10 +51,10 @@
         navHtml += '<li><a href="' + href + '"' + (active ? ' aria-current="page"' : '') + '><span>' + U.esc(m.name) + '</span></a></li>';
       });
     });
-    if (role === 'Administrator') {
+    if (role === 'Manager') {
       navHtml += '<li class="side-group">Platform</li><li><a href="superadmin.html"' + (page === 'superadmin.html' ? ' aria-current="page"' : '') + '><span>Super admin panel</span></a></li>';
     }
-    sidebar.innerHTML = '<a class="brand" href="dashboard.html"><span class="brand-mark" aria-hidden="true">C</span><span class="brand-name">Campora</span></a>' +
+    sidebar.innerHTML = '<a class="brand" href="dashboard.html"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">Savora</span></a>' +
       '<nav aria-label="Modules"><ul class="side-links">' + navHtml + '</ul></nav>';
 
     var scrim = document.createElement('div');
@@ -67,8 +67,8 @@
       '<button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">' +
         svg('<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>') + '</button>' +
       '<div class="global-search" role="search">' +
-        '<label class="sr-only" for="global-search">Search students and teachers</label>' +
-        '<input id="global-search" class="input" type="search" placeholder="Search students or teachers" autocomplete="off" aria-controls="global-results" aria-expanded="false">' +
+        '<label class="sr-only" for="global-search">Search menu items and staff</label>' +
+        '<input id="global-search" class="input" type="search" placeholder="Search menu items or staff" autocomplete="off" aria-controls="global-results" aria-expanded="false">' +
         '<div id="global-results" class="search-results" role="listbox" hidden></div></div>' +
       '<div class="header-actions">' +
         '<a class="btn btn-accent btn-sm" href="dynamic.html">Do you want to make this DYNAMIC?</a>' +
@@ -136,14 +136,12 @@
     input.addEventListener('input', function () {
       var q = input.value.trim().toLowerCase();
       if (!q) { results.hidden = true; return; }
-      var st = D.list('students').filter(function (s) {
-        return (s.firstName + ' ' + s.lastName).toLowerCase().indexOf(q) >= 0;
-      }).slice(0, 5);
-      var te = D.list('teachers').filter(function (t) { return t.name.toLowerCase().indexOf(q) >= 0; }).slice(0, 3);
-      var html = st.map(function (s) {
-        return '<a role="option" href="module.html?m=students">' + U.esc(s.firstName + ' ' + s.lastName) + ' <span class="muted">Student</span></a>';
-      }).join('') + te.map(function (t) {
-        return '<a role="option" href="module.html?m=teachers">' + U.esc(t.name) + ' <span class="muted">Teacher</span></a>';
+      var mi = D.list('menuItems').filter(function (i) { return i.name.toLowerCase().indexOf(q) >= 0; }).slice(0, 5);
+      var st = D.list('staff').filter(function (s) { return s.name.toLowerCase().indexOf(q) >= 0; }).slice(0, 3);
+      var html = mi.map(function (i) {
+        return '<a role="option" href="module.html?m=menuItems">' + U.esc(i.name) + ' <span class="muted">Menu item</span></a>';
+      }).join('') + st.map(function (s) {
+        return '<a role="option" href="module.html?m=staff">' + U.esc(s.name) + ' <span class="muted">Staff</span></a>';
       }).join('');
       results.innerHTML = html || '<div class="search-empty">No matches found</div>';
       results.hidden = false;
@@ -151,7 +149,7 @@
     document.addEventListener('click', function (e) { if (!e.target.closest('.global-search')) results.hidden = true; });
   }
 
-  window.CamporaLayout = {
+  window.SavoraLayout = {
     breadcrumb: function (items) {
       var el = document.getElementById('breadcrumbs');
       if (!el) return;

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign up | Savora</title>
+  <meta name="description" content="Sign up your restaurant for Savora. Demo only: no real passwords or card details are collected.">
+  <link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/app.css">
+  <script src="js/theme.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#signup-form">Skip to form</a>
+  <main class="auth-page">
+    <div class="card auth-card" style="width:min(520px,100%)">
+      <p style="margin-bottom:var(--space-4)"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">Savora</span></a></p>
+      <h1 style="font-size:var(--fs-xl)">Sign up your restaurant</h1>
+      <p class="muted" style="margin-bottom:var(--space-5)">Demo only: nothing is sent to a server and no card details are collected.</p>
+      <form id="signup-form" novalidate>
+        <div class="field"><label for="s-rest">Restaurant name *</label><input id="s-rest" class="input" required><div class="error-text" id="s-rest-error" aria-live="polite"></div></div>
+        <div class="field"><label for="s-name">Your name *</label><input id="s-name" class="input" required><div class="error-text" id="s-name-error" aria-live="polite"></div></div>
+        <div class="field"><label for="s-email">Email *</label><input id="s-email" class="input" type="email" required><div class="error-text" id="s-email-error" aria-live="polite"></div></div>
+        <div class="field"><label for="s-plan">Plan</label><select id="s-plan" class="select"><option>Basic - PKR 6,000 / month</option><option>Pro - PKR 12,000 / month</option></select></div>
+        <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+        <button class="btn btn-primary" type="submit" style="width:100%">Create demo account</button>
+      </form>
+      <p class="muted" style="margin-top:var(--space-4)">Already have a demo account? <a href="login.html">Log in</a>.</p>
+    </div>
+  </main>
+  <script src="js/data.js"></script>
+  <script>
+  (function () {
+    var D = window.SavoraData;
+    function val(id) { return document.getElementById(id).value.trim(); }
+    function err(id, msg) {
+      document.getElementById(id + '-error').textContent = msg || '';
+      document.getElementById(id).setAttribute('aria-invalid', msg ? 'true' : 'false');
+      return !msg;
+    }
+    document.getElementById('signup-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ok = err('s-rest', val('s-rest') ? '' : 'Restaurant name is required.');
+      ok = err('s-name', val('s-name') ? '' : 'Your name is required.') && ok;
+      ok = err('s-email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('s-email')) ? '' : 'Enter a valid email address.') && ok;
+      var status = document.getElementById('form-status');
+      if (!ok) { status.className = 'form-status is-error'; status.textContent = 'Please correct the highlighted fields.'; return; }
+      D.create('tenants', { name: val('s-rest'), plan: val('s-plan').indexOf('Pro') >= 0 ? 'Pro' : 'Basic', domain: val('s-rest').toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 14) + '.savora.demo', status: 'Trial' });
+      status.className = 'form-status is-success';
+      status.textContent = 'Demo tenant created. You can now open the demo dashboard.';
+      setTimeout(function () { window.location.href = 'login.html?demo=1'; }, 900);
+    });
+  })();
+  </script>
+</body>
+</html>

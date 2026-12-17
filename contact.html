@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact us | Savora</title>
+  <meta name="description" content="Contact the Savora demo restaurant: reservations, feedback and catering quotes.">
+  <link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/landing.css">
+  <script src="js/theme.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to form</a>
+  <header class="site-header"><div class="container nav-row">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">Savora</span></a>
+    <ul class="nav-links"><li><a href="menu.html">Menu</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="pricing.html">Pricing</a></li></ul>
+    <div class="nav-actions"><a class="btn btn-primary" href="login.html?demo=1">Try the demo</a></div>
+  </div></header>
+  <main id="main">
+    <section class="section"><div class="container narrow">
+      <h1 class="section-title">Contact us</h1>
+      <p class="section-sub">Reservations, feedback or a catering quote: send a message and the demo saves it in this browser (demo only).</p>
+      <form id="contact-form" class="card" novalidate>
+        <div class="field"><label for="c-name">Name *</label><input id="c-name" class="input" required><div class="error-text" id="c-name-error" aria-live="polite"></div></div>
+        <div class="field"><label for="c-email">Email *</label><input id="c-email" class="input" type="email" required><div class="error-text" id="c-email-error" aria-live="polite"></div></div>
+        <div class="field"><label for="c-subject">Subject *</label><input id="c-subject" class="input" required><div class="error-text" id="c-subject-error" aria-live="polite"></div></div>
+        <div class="field"><label for="c-body">Message *</label><textarea id="c-body" class="textarea" required></textarea><div class="error-text" id="c-body-error" aria-live="polite"></div></div>
+        <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+        <button class="btn btn-primary" type="submit">Send message</button>
+      </form>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-grid">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">Savora</span></a>
+    <ul class="footer-links"><li><a href="menu.html">Menu</a></li><li><a href="pricing.html">Pricing</a></li></ul>
+    <p class="fine-print">&copy; 2025 Savora. All rights reserved.</p>
+  </div></footer>
+  <script src="js/data.js"></script>
+  <script>
+  (function () {
+    var D = window.SavoraData;
+    function val(id) { return document.getElementById(id).value.trim(); }
+    function err(id, msg) {
+      var el = document.getElementById(id + '-error');
+      el.textContent = msg || '';
+      document.getElementById(id).setAttribute('aria-invalid', msg ? 'true' : 'false');
+      return !msg;
+    }
+    document.getElementById('contact-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ok = err('c-name', val('c-name') ? '' : 'Name is required.');
+      ok = err('c-email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('c-email')) ? '' : 'Enter a valid email address.') && ok;
+      ok = err('c-subject', val('c-subject') ? '' : 'Subject is required.') && ok;
+      ok = err('c-body', val('c-body') ? '' : 'Message is required.') && ok;
+      var status = document.getElementById('form-status');
+      if (!ok) { status.className = 'form-status is-error'; status.textContent = 'Please correct the highlighted fields.'; return; }
+      D.create('messages', { name: val('c-name'), email: val('c-email'), subject: val('c-subject'), body: val('c-body'), date: new Date().toISOString().slice(0, 10), status: 'New' });
+      status.className = 'form-status is-success';
+      status.textContent = 'Thank you. Your message was saved in this demo browser.';
+      e.target.reset();
+    });
+  })();
+  </script>
+</body>
+</html>

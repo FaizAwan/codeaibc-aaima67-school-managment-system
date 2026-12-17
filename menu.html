@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu | Savora</title>
+  <meta name="description" content="The public menu of the Savora demo restaurant, with categories, items and prices in PKR.">
+  <link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/landing.css">
+  <script src="js/theme.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container nav-row">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">Savora</span></a>
+    <ul class="nav-links"><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="contact.html">Contact</a></li></ul>
+    <div class="nav-actions"><a class="btn btn-primary" href="login.html?demo=1">Try the demo</a></div>
+  </div></header>
+  <main id="main">
+    <section class="section"><div class="container">
+      <h1 class="section-title">Our menu</h1>
+      <p class="section-sub">Sample menu of the demo restaurant. Prices in Pakistani Rupees.</p>
+      <div id="menu-list" class="grid-3" aria-live="polite"></div>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-grid">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">Savora</span></a>
+    <ul class="footer-links"><li><a href="contact.html">Contact</a></li><li><a href="pricing.html">Pricing</a></li></ul>
+    <p class="fine-print">&copy; 2025 Savora. All rights reserved.</p>
+  </div></footer>
+  <script src="js/data.js"></script>
+  <script>
+  (function () {
+    var D = window.SavoraData;
+    var esc = function (v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+    var cats = D.list('menuCategories');
+    var host = document.getElementById('menu-list');
+    var html = cats.map(function (c) {
+      var items = D.list('menuItems').filter(function (i) { return i.categoryId === c.id && i.available !== 'No'; });
+      if (!items.length) return '';
+      return '<article class="card"><h2>' + esc(c.name) + '</h2><ul class="list">' +
+        items.map(function (i) { return '<li><span>' + esc(i.name) + '</span><span class="muted">' + esc(D.pkr(i.price)) + '</span></li>'; }).join('') +
+        '</ul></article>';
+    }).join('');
+    host.innerHTML = html || '<p class="muted">Menu coming soon.</p>';
+  })();
+  </script>
+</body>
+</html>
